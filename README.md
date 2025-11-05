@@ -1,75 +1,68 @@
-## Description
+# 🚗 Car Pricing API
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+A backend service built with **NestJS** and **TypeORM** for managing car price reports and user authentication.  
+The API allows users to register, sign in, submit car price reports, and retrieve aggregated pricing information.  
+Designed for scalability, running seamlessly in **Docker** with a **PostgreSQL** database.
 
-## Project setup
+---
 
-```bash
-$ npm install
-```
+## 🧩 Tech Stack
 
-## Compile and run the project
+- **NestJS** — Modular and scalable Node.js framework
+- **TypeORM** — ORM for PostgreSQL integration
+- **PostgreSQL** — Relational database
+- **Docker Compose** — Container orchestration for local development
+- **Class Validator / Transformer** — DTO validation and serialization
+- **cookie-session** — Lightweight session management
 
-```bash
-# development
-$ npm run start
+## ⚙️ Environment Variables
 
-# watch mode
-$ npm run start:dev
+The project uses `.env` files to manage environment configuration.  
+By default, `docker-compose.yml` will load variables from **`.env.development`**.
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Example `.env.development`:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+NODE_ENV=development
+PORT=3000
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=password
+DB_DATABASE=car-api-db
+DB_SYNC=true
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 🐳 Running with Docker Compose
 
-## Resources
+### Build and Start
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+docker compose up --build
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+This command:
 
-## Support
+    Builds the NestJS API container.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+    Starts a PostgreSQL container.
 
-## Stay in touch
+    Loads environment variables from .env.development.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+The app will be available at:
+👉 http://localhost:3000
 
-## License
+## API Endpoints
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| Route           | Method  | Description            | Authentication   |
+| --------------- | ------- | ---------------------- | ---------------- |
+| `/auth/signup`  | `POST`  | Register a new user    | No               |
+| `/auth/signin`  | `POST`  | Login a user           | No               |
+| `/auth/signout` | `POST`  | Logout a user          | Yes              |
+| `/auth/profile` | `GET`   | Get the current user   | Yes              |
+| `/auth/:id`     | `GET`   | Get other user profile | No               |
+| `/auth/:id`     | `PATCH` | Update profile info    | Yes              |
+| `/reports`      | `POST`  | Create a new report    | Yes              |
+| `/reports/:id`  | `PATCH` | Approve report         | Yes (Admin only) |
+| `/reports`      | `GET`   | Get the estimate       | No               |
