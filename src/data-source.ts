@@ -8,7 +8,7 @@ export const AppDataSource = new DataSource({
   port: 5432,
   username: 'postgres',
   password: 'password',
-  database: 'car_pricing',
+  database: 'car-api-db',
   entities: [User, Report],
   migrations: ['./src/migrations/*.ts'],
   synchronize: false,
